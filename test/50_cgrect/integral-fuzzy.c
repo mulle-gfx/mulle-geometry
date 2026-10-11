@@ -4,28 +4,42 @@
 #include <stdio.h>
 
 
-void   CGRectPrint( CGRect rect)
-{
-   mulle_printf( "%.3f %.3f %.3f %.3f",
-            rect.origin.x,
-            rect.origin.y,
-            rect.size.width,
-            rect.size.height);
-}
-
-
-static void   test( CGRect rect)
+static int   test( CGRect rect)
 {
    CGRect   rect2;
 
    rect2 = CGRectIntegralFuzzy( rect, 0.01);
 
-   mulle_printf( "[r=");
-   CGRectPrint( rect);
-   mulle_printf( " i=");
-   CGRectPrint( rect2);
-   mulle_printf( "]");
-   mulle_printf( "\n");
+   if( CGRectIsNull( rect))
+      return( 0);
+
+   if( rect2.origin.x    != floorf( rect2.origin.x) ||
+       rect2.origin.y    != floorf( rect2.origin.y) ||
+       rect2.size.width  != floorf( rect2.size.width) ||
+       rect2.size.height != floorf( rect2.size.height))
+   {
+      fprintf( stderr, "CGRectIntegralFuzzy not integral for {%g,%g,%g,%g}\n",
+                       rect.origin.x, rect.origin.y,
+                       rect.size.width, rect.size.height);
+      return( 1);
+   }
+
+   {
+      CGRect   rect3;
+
+      rect3 = CGRectIntegralFuzzy( rect2, 0.01);
+      if( rect3.origin.x    != rect2.origin.x ||
+          rect3.origin.y    != rect2.origin.y ||
+          rect3.size.width  != rect2.size.width ||
+          rect3.size.height != rect2.size.height)
+      {
+         fprintf( stderr, "CGRectIntegralFuzzy not idempotent for {%g,%g,%g,%g}\n",
+                          rect.origin.x, rect.origin.y,
+                          rect.size.width, rect.size.height);
+         return( 1);
+      }
+   }
+   return( 0);
 }
 
 
@@ -77,7 +91,9 @@ int   main( void)
    unsigned int   y_i;
    unsigned int   w_i;
    unsigned int   h_i;
+   int            rval;
 
+   rval = 0;
    for( h_i = 0; h_i < sizeof( values) / sizeof( values[ 0]); h_i++)
    {
       for( w_i = 0; w_i < sizeof( values) / sizeof( values[ 0]); w_i++)
@@ -86,14 +102,11 @@ int   main( void)
          {
             for( x_i = 0; x_i < sizeof( plus_values) / sizeof( plus_values[ 0]); x_i++)
             {
-               test( CGRectMake( plus_values[ x_i], minus_values[ y_i], values[ w_i], values[ h_i]));
+               rval |= test( CGRectMake( plus_values[ x_i], minus_values[ y_i], values[ w_i], values[ h_i]));
             }
-            mulle_printf( "\n");
          }
-         mulle_printf( "\n");
       }
-      mulle_printf( "\n");
    }
-   return( 0);
+   return( rval ? 1 : 0);
 }
 
