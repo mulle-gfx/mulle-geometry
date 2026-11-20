@@ -2,6 +2,13 @@
 
 #include <stdio.h>
 
+//
+// NOTE: `CGRectRotate` rotates about the rect's own centre. A square therefore
+// comes back unchanged under quarter turns, and the centre of the result is the
+// centre of the input. (This used to rotate about the negated centre; see
+// BUGREPORT-cgrectrotate-pivot.md.)
+//
+
 
 void   CGRectPrint( CGRect rect)
 {

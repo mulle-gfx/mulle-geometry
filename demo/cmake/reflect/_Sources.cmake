@@ -11,6 +11,7 @@ endif()
 # contents selected with patternfile ??-source--sources
 #
 set( SOURCES
+src/main-cgrect-rotate.m
 src/main-cutter.m
 src/main-equidistant.m
 src/main-gaussian.m
