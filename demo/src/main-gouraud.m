@@ -53,11 +53,6 @@ static void   gradientFillRGBABytes( unsigned char * data, NSUInteger w, NSUInte
 
 void   drawGradientRectangle( CGContext* context, CGRect rect, CGPaint *paint)
 {
-    float   x = rect.origin.x;
-    float   y = rect.origin.y;
-    float   width = rect.size.width;
-    float   height = rect.size.height;
-
     CGContextBeginPath( context);
     CGContextRect( context, rect);
     CGContextFillPaintableOptions( context, paint, rect, NULL);
@@ -109,10 +104,11 @@ static void   drawFourCircleSegments( CGContext *context,
 
 static BOOL   drawStuff( CGGraphicsLayer *layer, CGContext *context)
 {
+   static MulleUIResourceStorageKeyDefine( gouraudTexture);
    CGRect              canvas;
    CGRect              rect;
    CACircle            circle;
-   static CGImage      *image;
+   CGImage             *image;
 
 
 #define TEX_W  8
@@ -125,11 +121,18 @@ static BOOL   drawStuff( CGGraphicsLayer *layer, CGContext *context)
 // 4x4 has very minor banding
 
       gradientFillRGBABytes( texture, TEX_W, TEX_H);
-      image = [CGImage imageWithRGBABytes:texture
-                               bitmapSize:CGPixelSizeMake( TEX_W, TEX_H)
-                             textureFlags:0
-                                  context:context];
    }
+
+   // The context owns and caches the image under the key, so it outlives this
+   // frame and is recreated if the context changes. A CGImage is bound to its
+   // context; keeping a raw pointer to an autoreleased one across frames is a
+   // use-after-free.
+   image = [context imageWithRGBABytes:texture
+                            bitmapSize:CGPixelSizeMake( TEX_W, TEX_H)
+                          textureFlags:0
+                        nameUTF8String:NULL
+                           resourceKey:MulleUIResourceStorageKey( gouraudTexture)];
+   assert( image);
 
 
    canvas = [layer canvas];

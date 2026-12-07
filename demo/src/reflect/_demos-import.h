@@ -26,6 +26,21 @@
 //        (use `mulle-sourcetree-to-c --unames` to list known values)
 #import <MulleUIOS/MulleUIOS.h>   // MulleUIOS
 
+// To remove the following dependency (headers and library) completely:
+//   `mulle-sde dependency remove MulleUIWidget`
+// (Use CA307738-BBF8-493B-88B2-ADA455379B00 instead of MulleUIWidget, if there are duplicate entries)
+//
+// You can tweak the following #import with these commands:
+//    remove #import      : `mulle-sde dependency mark MulleUIWidget no-header`
+//    rename              : `mulle-sde dependency|library set MulleUIWidget include whatever.h`
+//    reorder             : `mulle-sde dependency move MulleUIWidget <up|down>`
+//    toggle objc         : `mulle-sde dependency mark MulleUIWidget [no-]import`
+//    toggle public       : `mulle-sde dependency mark MulleUIWidget [no-]public`
+//    toggle optional     : `mulle-sde dependency mark MulleUIWidget [no-]require`
+//    remove for platform : `mulle-sde dependency mark MulleUIWidget no-platform-<uname>`
+//        (use `mulle-sourcetree-to-c --unames` to list known values)
+#import <MulleUIWidget/MulleUIWidget.h>   // MulleUIWidget
+
 #ifdef __has_include
 # if __has_include( "_demos-include.h")
 #  include "_demos-include.h"
