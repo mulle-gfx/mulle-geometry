@@ -1,6 +1,8 @@
 ## 0.2.0
 
 
+
+
 * document `FetchContent/add_subdirectory` integration so a plain ``target_link_libraries`` consumer finds the installed-style ``<mulle-geometry/mulle-geometry.h>`` header
 * document `CAQuadraticBezierSplit` (De Casteljau split at t into [0,t] and [t,1]) in the API index
 * simplify the cmake install recipe around a shared ``PREFIX_DIR`` and ``MULLE_SDK_PATH``
